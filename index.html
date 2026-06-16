@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Cat Viewer</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0f1117;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+h1 { 
+    margin: 15px 0 5px 0; 
+    font-size: 26px; 
+    text-align: center;
+}
+
+p {
+    color: #9ca3af;
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+.frame {
+    width: 90vw;
+    max-width: 500px;
+    height: 50vh;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid #2b2f3a;
+    background: #161922;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.buttons { 
+    margin-top: 25px; 
+    display: flex; 
+    gap: 15px; 
+}
+
+button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.new { background: #3b82f6; }
+.save { background: #22c55e; }
+</style>
+</head>
+
+<body>
+
+<h1>🐱 Mobile Cat Viewer</h1>
+<p>Tailored specifically for Android & iPhone systems</p>
+
+<div class="frame">
+    <img id="cat-display-screen" src="" alt="Tap 'Show New Cat' to begin...">
+</div>
+
+<div class="buttons">
+    <button class="new" onclick="loadNextMobileCat()">Show New Cat</button>
+    <button class="save" onclick="saveMobileCat()">Save Cat</button>
+</div>
+
+<script>
+let mobileUrl = "";
+
+function loadNextMobileCat() {
+    const mobileSalt = Math.floor(Math.random() * 999999) + 1;
+    
+    // Direct source routing with cache protection optimized for mobile webkit engines
+    mobileUrl = "https://api.thecatapi.com/v1/images/search?format=src&mime_types=jpg,png&phone_salt=" + mobileSalt;
+    
+    document.getElementById("cat-display-screen").src = mobileUrl;
+}
+
+function saveMobileCat() {
+    if (mobileUrl !== "") {
+        // Triggers the mobile device's built-in download/preview manager safely
+        window.open(mobileUrl, "_blank");
+    }
+}
+
+// Fire instantly on phone load
+loadNextMobileCat();
+</script>
+
+</body>
+</html>
